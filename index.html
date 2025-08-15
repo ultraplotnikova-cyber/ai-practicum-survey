@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практикум для руководителей: как ИИ поможет вам экономить время и повышать результаты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="survey-container">
+        <!-- Header with Progress -->
+        <header class="survey-header">
+            <div class="container">
+                <h1 class="survey-title">Практикум для руководителей: ИИ в управлении</h1>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="currentStep">0</span> из <span id="totalSteps">5</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="container">
+                <div class="welcome-content">
+                    <h2>Добро пожаловать!</h2>
+                    <p class="welcome-description">
+                        Готовим практикум по использованию нейросетей и ИИ в управленческой работе. Наша цель — показать, как технологии могут сэкономить часы времени каждую неделю, повысить точность решений и снять рутину.
+                    </p>
+                    <div class="survey-info">
+                        <p><strong>Время заполнения:</strong> 5–7 минут</p>
+                        <p><strong>Анонимно</strong> — ваши данные защищены</p>
+                    </div>
+                    <button class="btn btn--primary btn--lg" onclick="startSurvey()">
+                        Начать опрос
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Survey Form -->
+        <form id="surveyForm" class="survey-form hidden">
+            <!-- Section 1: Problems and Tasks -->
+            <div class="survey-section" data-section="1">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Проблемы и задачи</h2>
+                        <p class="section-description">Определим ваши главные вызовы в работе</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            Ваши главные «пожиратели времени» или самые утомительные задачи
+                            <span class="required">*</span>
+                        </label>
+                        <p class="field-description">Выберите 2-3 варианта</p>
+                        <div class="checkbox-group" data-question="q1">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Составление отчетов и анализ данных">
+                                <span class="checkmark"></span>
+                                Составление отчетов и анализ данных
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Планирование работы команды, прогнозирование результатов">
+                                <span class="checkmark"></span>
+                                Планирование работы команды, прогнозирование результатов
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Контроль KPI и оценка эффективности">
+                                <span class="checkmark"></span>
+                                Контроль KPI и оценка эффективности
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Поиск информации, документов, инструкций">
+                                <span class="checkmark"></span>
+                                Поиск информации, документов, инструкций
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Написание писем, регламентов, материалов">
+                                <span class="checkmark"></span>
+                                Написание писем, регламентов, материалов
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Подготовка и проведение встреч, подведение итогов">
+                                <span class="checkmark"></span>
+                                Подготовка и проведение встреч, подведение итогов
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Ведение проектов (сроки, задачи, ресурсы)">
+                                <span class="checkmark"></span>
+                                Ведение проектов (сроки, задачи, ресурсы)
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q1" value="Другое">
+                                <span class="checkmark"></span>
+                                Другое
+                            </label>
+                        </div>
+                        <div class="validation-error" id="q1-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q2" class="form-label">
+                            Опишите один реальный пример задачи, где вам особенно нужна помощь или автоматизация
+                            <span class="required">*</span>
+                        </label>
+                        <p class="field-description">Например: «Каждую неделю трачу 2 часа на сбор отчета из разных источников» или «Долго ищу нужный пункт в документах»</p>
+                        <textarea id="q2" name="q2" class="form-control" rows="4" placeholder="Опишите конкретную ситуацию..."></textarea>
+                        <div class="validation-error" id="q2-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q3" class="form-label">Если выбрали «Другое» - уточните свой вариант</label>
+                        <input type="text" id="q3" name="q3" class="form-control" placeholder="Уточните...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Goals and Experience -->
+            <div class="survey-section hidden" data-section="2">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Цели и опыт</h2>
+                        <p class="section-description">Поймем ваши цели обучения и текущий уровень</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Главный результат от обучения для вас
+                            <span class="required">*</span>
+                        </label>
+                        <div class="radio-group" data-question="q4">
+                            <label class="radio-item">
+                                <input type="radio" name="q4" value="Экономить время, автоматизировать рутину">
+                                <span class="radio-mark"></span>
+                                Экономить время, автоматизировать рутину
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q4" value="Принимать решения увереннее (на основе данных)">
+                                <span class="radio-mark"></span>
+                                Принимать решения увереннее (на основе данных)
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q4" value="Понимать загрузку и эффективность команды">
+                                <span class="radio-mark"></span>
+                                Понимать загрузку и эффективность команды
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q4" value="Использовать ИИ для стратегического планирования">
+                                <span class="radio-mark"></span>
+                                Использовать ИИ для стратегического планирования
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q4" value="Освоить конкретные инструменты (1-2)">
+                                <span class="radio-mark"></span>
+                                Освоить конкретные инструменты (1-2)
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q4" value="Быть в теме и знать тренды">
+                                <span class="radio-mark"></span>
+                                Быть в теме и знать тренды
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q4" value="Другое">
+                                <span class="radio-mark"></span>
+                                Другое
+                            </label>
+                        </div>
+                        <div class="validation-error" id="q4-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Ваш текущий уровень работы с ИИ
+                            <span class="required">*</span>
+                        </label>
+                        <div class="radio-group" data-question="q5">
+                            <label class="radio-item">
+                                <input type="radio" name="q5" value="Новичок (не пользовался)">
+                                <span class="radio-mark"></span>
+                                Новичок (не пользовался)
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q5" value="Начинающий (пробовал ChatGPT или аналоги)">
+                                <span class="radio-mark"></span>
+                                Начинающий (пробовал ChatGPT или аналоги)
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q5" value="Уверенный (регулярно использую 1-2 инструмента)">
+                                <span class="radio-mark"></span>
+                                Уверенный (регулярно использую 1-2 инструмента)
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q5" value="Продвинутый (внедрил в процессы)">
+                                <span class="radio-mark"></span>
+                                Продвинутый (внедрил в процессы)
+                            </label>
+                        </div>
+                        <div class="validation-error" id="q5-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q6" class="form-label">Какие технологии или задачи с ИИ вам интересны больше всего</label>
+                        <p class="field-description">Например: чат-боты, анализ данных, создание презентаций, управление проектами, поиск по документам, прогнозирование</p>
+                        <textarea id="q6" name="q6" class="form-control" rows="3" placeholder="Опишите интересующие технологии..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Skills and Barriers -->
+            <div class="survey-section hidden" data-section="3">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Навыки и барьеры</h2>
+                        <p class="section-description">Определим приоритетные навыки и препятствия</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Навыки, которые вы хотите освоить на практикуме
+                            <span class="required">*</span>
+                        </label>
+                        <div class="checkbox-group" data-question="q7">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Формулировать точные запросы нейросети">
+                                <span class="checkmark"></span>
+                                Формулировать точные запросы нейросети
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Анализ данных и визуализация графиков">
+                                <span class="checkmark"></span>
+                                Анализ данных и визуализация графиков
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Автоматизация документов, шаблонов и писем">
+                                <span class="checkmark"></span>
+                                Автоматизация документов, шаблонов и писем
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Планирование и контроль проектов">
+                                <span class="checkmark"></span>
+                                Планирование и контроль проектов
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Быстрый поиск информации в больших массивах">
+                                <span class="checkmark"></span>
+                                Быстрый поиск информации в больших массивах
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Прогнозирование и оценка вариантов">
+                                <span class="checkmark"></span>
+                                Прогнозирование и оценка вариантов
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Понимать ограничения ИИ и безопасное использование">
+                                <span class="checkmark"></span>
+                                Понимать ограничения ИИ и безопасное использование
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="q7" value="Другое">
+                                <span class="checkmark"></span>
+                                Другое
+                            </label>
+                        </div>
+                        <div class="validation-error" id="q7-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Что мешает применять ИИ уже сейчас
+                            <span class="required">*</span>
+                        </label>
+                        <div class="radio-group" data-question="q8">
+                            <label class="radio-item">
+                                <input type="radio" name="q8" value="Не знаю, с чего начать">
+                                <span class="radio-mark"></span>
+                                Не знаю, с чего начать
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q8" value="Опасения по безопасности и конфиденциальности">
+                                <span class="radio-mark"></span>
+                                Опасения по безопасности и конфиденциальности
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q8" value="Нет времени на внедрение">
+                                <span class="radio-mark"></span>
+                                Нет времени на внедрение
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q8" value="Не вижу, где применить в моей специфике">
+                                <span class="radio-mark"></span>
+                                Не вижу, где применить в моей специфике
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q8" value="Другое">
+                                <span class="radio-mark"></span>
+                                Другое
+                            </label>
+                        </div>
+                        <div class="validation-error" id="q8-error"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Results and Readiness -->
+            <div class="survey-section hidden" data-section="4">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Результат и готовность</h2>
+                        <p class="section-description">Определим конкретные ожидания и готовность к изменениям</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q9" class="form-label">
+                            Какой конкретный навык вы хотите забрать с практикума, чтобы применить на следующий день
+                            <span class="required">*</span>
+                        </label>
+                        <p class="field-description">Пример: «За 5 минут сделать план проекта» или «Подвести итоги часового совещания за 3 минуты»</p>
+                        <textarea id="q9" name="q9" class="form-control" rows="4" placeholder="Опишите конкретный навык..."></textarea>
+                        <div class="validation-error" id="q9-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Насколько вы готовы пробовать новое после обучения
+                            <span class="required">*</span>
+                        </label>
+                        <div class="radio-group" data-question="q10">
+                            <label class="radio-item">
+                                <input type="radio" name="q10" value="Готов сразу внедрять и экспериментировать">
+                                <span class="radio-mark"></span>
+                                Готов сразу внедрять и экспериментировать
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q10" value="Начну с одной-двух задач">
+                                <span class="radio-mark"></span>
+                                Начну с одной-двух задач
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q10" value="Нужны пошаговые инструкции">
+                                <span class="radio-mark"></span>
+                                Нужны пошаговые инструкции
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="q10" value="Сомневаюсь в полезности">
+                                <span class="radio-mark"></span>
+                                Сомневаюсь в полезности
+                            </label>
+                        </div>
+                        <div class="validation-error" id="q10-error"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Contacts -->
+            <div class="survey-section hidden" data-section="5">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Контакты</h2>
+                        <p class="section-description">Оставьте контакт для получения материалов (по желанию)</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q11" class="form-label">Хотите получить материалы и запись после обучения? Укажите e-mail (по желанию)</label>
+                        <input type="email" id="q11" name="q11" class="form-control" placeholder="your@email.com">
+                        <div class="validation-error" id="q11-error"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="survey-navigation">
+                <div class="container">
+                    <div class="nav-buttons">
+                        <button type="button" class="btn btn--outline" id="prevBtn" onclick="previousSection()" disabled>
+                            Назад
+                        </button>
+                        <button type="button" class="btn btn--primary" id="nextBtn" onclick="nextSection()">
+                            Далее
+                        </button>
+                        <button type="submit" class="btn btn--primary hidden" id="submitBtn">
+                            Завершить опрос
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Thank You Screen -->
+        <div class="thank-you-screen hidden" id="thankYouScreen">
+            <div class="container">
+                <div class="thank-you-content">
+                    <h2>Спасибо за участие!</h2>
+                    <p>На основе ваших ответов мы подготовим программу практикума и практические материалы. Если вы указали e-mail — пришлём запись и полезные шаблоны.</p>
+                    <div class="summary-section">
+                        <h3>Краткое резюме ваших ответов:</h3>
+                        <div id="surveyResults" class="survey-results"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
